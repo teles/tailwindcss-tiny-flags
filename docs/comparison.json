@@ -1,0 +1,24 @@
+{
+  "size": "24x16 at 2x",
+  "flags": 248,
+  "tiny-flags against flag-icons": {
+    "closestToItsOwn": 237,
+    "medianDifference": 3.1,
+    "mistaken": "al cc ec fk gs ht jo mp sv vg vi"
+  },
+  "tiny-flags against country-flag-icons": {
+    "closestToItsOwn": 202,
+    "medianDifference": 8.5,
+    "mistaken": "ai au bl bq bv cc ck cn dm ec eh fk gf gh gm gs hm hn hr ht hu im io jo ke kg lb lt mf ms mx pn pw sh si sn td tj tk tt vc vg vi wf yt zm"
+  },
+  "country-flag-icons against flag-icons": {
+    "closestToItsOwn": 210,
+    "medianDifference": 9.1,
+    "mistaken": "al au ax bl bq ck ec fm gf gs hm hn hr im jo kg ky kz lc ls me mf mx nf pn ps pw sh si sk td tj tw vc vg wf ye yt"
+  },
+  "flag-icons against country-flag-icons": {
+    "closestToItsOwn": 210,
+    "medianDifference": 9.1,
+    "mistaken": "ai au bl bq bv ck cn cv ec eh fk gf gh gs hm hn hr hu im jo ke kg ky lb lt mf mx pw sh si sn td tj tk tm vc wf yt"
+  }
+}
