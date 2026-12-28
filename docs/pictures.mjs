@@ -15,8 +15,8 @@ async function picture(name, width, body, style, colorScheme = 'light') {
 }
 
 for (const scheme of ['light', 'dark'])
-  await picture(`flags-${scheme}`, 1240, `<main>${codes.map((c) => `<i class="flag-${c}"></i>`).join('')}</main>`,
-    'main{padding:12px;display:grid;grid-template-columns:repeat(31,1fr);gap:10px 0;justify-items:center}i{height:20px!important;box-shadow:0 0 0 1px light-dark(#0002,#fff3);border-radius:2px}.flag-np{box-shadow:none}', scheme);
+  await picture(`flags-${scheme}`, 1000, `<main>${codes.map((c) => `<i class="flag-${c}"></i>`).join('')}</main>`,
+    'main{padding:12px;display:grid;grid-template-columns:repeat(25,1fr);gap:10px 0;justify-items:center}i{height:20px!important;box-shadow:0 0 0 1px light-dark(#0002,#fff3);border-radius:2px}.flag-np{box-shadow:none}', scheme);
 
 const HARD = ['mx', 'br', 'pt', 'es', 'us', 'kr', 'bt', 'lk', 'sa', 'me', 'ke', 'kg'];
 await picture('side-by-side', 916, `<main><table><tr><th></th>${HARD.map((c) => `<th>${c}</th>`).join('')}</tr>

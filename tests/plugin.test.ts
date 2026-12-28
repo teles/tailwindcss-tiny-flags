@@ -22,16 +22,16 @@ async function css(classes: string, options = '') {
 const utilities = async (classes: string) => (await css(classes)).split('@layer utilities {')[1] ?? '';
 
 describe('countries', () => {
-  it('has the 249 codes of ISO 3166-1, except il', () => {
+  it('has the 249 codes of ISO 3166-1', () => {
     expect(iso).toHaveLength(249);
-    expect(codes).toEqual(iso.filter((c) => c !== 'il').sort());
+    expect(codes).toEqual([...iso].sort());
   });
   it('includes Palestine', async () => expect(await utilities('flag-ps')).toContain('clip-path: polygon('));
   it('generates every flag', async () => {
     const out = await utilities(codes.map((c) => `flag-${c}`).join(' '));
     for (const code of codes) expect(out).toContain(`.flag-${code} {`);
   });
-  it.each(['flag-il', 'flag-zz', 'flag-BR', 'flag-constructor', 'flag-[br_x]', 'flag'])('generates nothing for %s', async (name) => expect(await utilities(name)).not.toContain('background'));
+  it.each(['flag-zz', 'flag-BR', 'flag-constructor', 'flag-[br_x]', 'flag'])('generates nothing for %s', async (name) => expect(await utilities(name)).not.toContain('background'));
 });
 
 describe('drawings', () => {

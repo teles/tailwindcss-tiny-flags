@@ -166,6 +166,7 @@ export const FLAGS: Record<string, Styles> = {
   hu: flag(h('#ce2939', '#fff', '#477050')),
   id: flag(h('#e70011', '#fff')),
   ie: flag(v('#169b62', '#fff', '#ff883e')),
+  il: flag(h('#fff 1.9', '#0038b8 3.1', '#fff 10', '#0038b8 3.1', '#fff 1.9'), cut('#0038b8', ...[[6.4, 11.8], [13.6, 8.2]].map(([tip, base]) => [line(15, tip!, 18.5, base!, 0.75), line(15, tip!, 11.5, base!, 0.75), line(11.2, base!, 18.8, base!, 0.75)]))),
   im: flag('#ba0000', cut(WHITE, [0, 120, 240].flatMap((a) => {
     const at = (r: number, d: number): [number, number] => [15 + r * Math.sin(((a + d) * Math.PI) / 180), 10 - r * Math.cos(((a + d) * Math.PI) / 180)];
     return [line(15, 10, ...at(5, 0), 2.2), line(...at(5.2, -8), ...at(6.2, 48), 1.7), line(...at(5.6, 46), ...at(7.6, 54), 1.3)];

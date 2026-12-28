@@ -12,7 +12,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/teles/tailwindcss-tiny-flags/main/docs/images/flags-dark.png">
-    <img src="https://raw.githubusercontent.com/teles/tailwindcss-tiny-flags/main/docs/images/flags-light.png" alt="All 248 flags, 20 pixels tall" width="100%">
+    <img src="https://raw.githubusercontent.com/teles/tailwindcss-tiny-flags/main/docs/images/flags-light.png" alt="All 249 flags, 20 pixels tall" width="100%">
   </picture>
 </p>
 
@@ -20,7 +20,7 @@
 <i class="flag-br"></i> Brazil
 ```
 
-- **248 flags**, by their official ISO 3166-1 alpha-2 code.
+- **249 flags**, by their official ISO 3166-1 alpha-2 code.
 - **One empty element** for each flag, with no request to the network.
 - **As big as your text**, or as any `h-*` you give it.
 - **You only ship what you use.** Tailwind writes the CSS of the flags it finds in your code, and nothing else. Three flags (`br`, `pt` and `ps`) add 3 kB, or 0.9 kB with gzip.
@@ -71,7 +71,7 @@ White flags vanish into a white page, and a `ring-1` solves it. Flags use `::bef
 @source inline("flag-{br,pt,ao,mz}");
 ```
 
-All of them together are 218 kB, or 41 kB with gzip. For that case, SVG files may suit you better.
+All of them together are 219 kB, or 41 kB with gzip. For that case, SVG files may suit you better.
 
 ### Accessibility
 
@@ -96,16 +96,16 @@ To measure it, every flag is compared at 24 x 16 pixels, on a 2x screen, with th
 
 | | Closest to its own country | Median difference |
 |---|---|---|
-| Tiny Flags | **237 of 248** | **3.1%** |
-| [country-flag-icons](https://gitlab.com/catamphetamine/country-flag-icons), which are SVGs | 210 of 248 | 9.1% |
+| Tiny Flags | **238 of 249** | **3.0%** |
+| [country-flag-icons](https://gitlab.com/catamphetamine/country-flag-icons), which are SVGs | 211 of 249 | 9.1% |
 
-Part of that gap is not about quality: the second set has its own palette, and local flags for some French territories. The colors here follow flag-icons, which also favors this plugin. Against country-flag-icons, Tiny Flags gets 202. The full result, with the flags that fail, is in [`docs/comparison.json`](https://github.com/teles/tailwindcss-tiny-flags/blob/main/docs/comparison.json). Run it again with `pnpm compare`.
+Part of that gap is not about quality: the second set has its own palette, and local flags for some French territories. The colors here follow flag-icons, which also favors this plugin. Against country-flag-icons, Tiny Flags gets 203. The full result, with the flags that fail, is in [`docs/comparison.json`](https://github.com/teles/tailwindcss-tiny-flags/blob/main/docs/comparison.json). Run it again with `pnpm compare`.
 
 Chad and Romania, or Indonesia and Monaco, are nearly the same in any format. Do not rely on the flag alone.
 
 ## Which flags
 
-All 249 codes of ISO 3166-1, except `il`, which generates no CSS. Codes outside the standard, such as `eu` and `xk`, are not included either.
+All 249 codes of ISO 3166-1. Codes outside the standard, such as `eu` and `xk`, are not included.
 
 Territories without an official flag of their own use the one of their country: `bl`, `gf`, `gp`, `mf`, `pm`, `re`, `wf` and `yt` (France), `bq` (Netherlands), `bv` and `sj` (Norway), `hm` (Australia), `sh` (United Kingdom) and `um` (United States).
 
