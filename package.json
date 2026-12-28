@@ -1,6 +1,6 @@
 {
   "name": "tailwindcss-tiny-flags",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Tailwind CSS v4 plugin with the flags of the world in small sizes, drawn only with CSS",
   "keywords": [
     "tailwindcss",
