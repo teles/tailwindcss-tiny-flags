@@ -1,0 +1,121 @@
+/* The flags come from the plugin, in the JS panel. Here is only the clothesline. */
+body {
+  --sky: #ffa600;
+  --ink: #20307c;
+  margin: 0;
+  background: var(--sky);
+  color: var(--ink);
+  font-family: ui-rounded, "SF Pro Rounded", Nunito, system-ui, sans-serif;
+}
+
+main {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+/* Each line is the bottom of a huge ellipse, wider than the screen. */
+.line {
+  --width: max(100vw, 880px);
+  --bend: 0.1; /* how deep it hangs, for each unit of width */
+  position: absolute;
+  top: var(--top);
+  left: calc(50% - var(--width) / 2);
+  width: var(--width);
+  rotate: var(--lean);
+}
+.line::before {
+  content: "";
+  position: absolute;
+  left: -20%;
+  width: 140%;
+  height: calc(var(--width) * var(--bend) * 2);
+  translate: 0 -50%;
+  box-sizing: border-box;
+  border: 2px solid;
+  border-radius: 50%;
+  clip-path: inset(50% 0 0);
+  pointer-events: none; /* or it would cover the flags behind it */
+}
+
+/* A flag is as tall as the text, so font-size is all it takes. */
+.back   { --top: -5%; --lean: 2deg;  font-size: 20px; }
+.middle { --top: 9%;  --lean: -3deg; font-size: 27px; }
+.front  { --top: 24%; --lean: 1deg;  font-size: 36px; }
+
+/* --x goes from 0 to 1 along the line. It comes from the JS panel. */
+.line > i {
+  --u: calc((var(--x) * 2 - 1) / 1.4);
+  --drop: sqrt(1 - var(--u) * var(--u));
+  position: absolute;
+  left: calc(var(--x) * 100%);
+  top: calc(var(--width) * var(--bend) * var(--drop) - 2px);
+  translate: -50% 0;
+  rotate: atan(calc(var(--bend) / -0.7 * var(--u) / var(--drop)));
+  transform-origin: top;
+  border-radius: 0 0 2px 2px;
+  animation: wind 2.6s ease-in-out calc(var(--x) * -5s) infinite alternate;
+}
+.line > i:hover { animation-play-state: paused; }
+/* A bigger target for the mouse. */
+.line > i { cursor: pointer; }
+
+@keyframes wind {
+  from { transform: perspective(200px) rotateX(-6deg) skewX(-7deg); }
+  60%  { transform: perspective(200px) rotateX(24deg) skewX(5deg); }
+  to   { transform: perspective(200px) rotateX(4deg) skewX(9deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .line > i { animation: none; }
+}
+
+header { position: relative; padding: 0 20px 7vh; text-align: center; pointer-events: none; }
+header > * { pointer-events: auto; }
+h1 { margin: 0; font-size: clamp(40px, 7vw, 76px); font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+p { margin: 10px 0 18px; font-size: clamp(17px, 2vw, 22px); font-weight: 600; }
+code {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #fff;
+  font: 15px ui-monospace, Menlo, Consolas, monospace;
+}
+code b { color: #ffd166; font-weight: 400; }
+.code { display: inline-block; text-decoration: none; }
+nav { display: flex; justify-content: center; gap: 22px; margin-top: 18px; }
+
+/* On a phone only the middle of the line is visible, so it bends and leans more. */
+@media (max-width: 600px) and (min-height: 561px) {
+  .line { --bend: 0.5; }
+  .back   { --top: calc(9% - 440px);  --lean: 5deg;  font-size: 26px; }
+  .middle { --top: calc(26% - 440px); --lean: -6deg; font-size: 34px; }
+  .front  { --top: calc(44% - 440px); --lean: 3deg;  font-size: 44px; }
+  h1 { font-size: 56px; }
+  p { font-size: 19px; }
+}
+
+/* Little height, as when the editors are open above the pen. */
+@media (max-height: 560px) {
+  .line { --bend: 0.06; }
+  .back { --top: -1%; --lean: 1deg; }
+  .middle { --top: 11%; --lean: -1deg; }
+  .front { --top: 26%; --lean: 0.5deg; }
+  header { padding-bottom: 4vh; }
+  h1 { font-size: 40px; }
+  p { margin: 4px 0 10px; font-size: 17px; }
+  code { padding: 7px 14px; }
+  nav { margin-top: 10px; }
+}
+@media (max-height: 340px) {
+  .line { --bend: 0.03; }
+  .back, nav { display: none; }
+  .middle { --top: -8%; }
+  .front { --top: 14%; }
+  h1 { font-size: 32px; }
+  p { margin-bottom: 8px; }
+}
+a { color: inherit; font-weight: 700; text-underline-offset: 4px; }

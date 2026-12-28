@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://teles.dev.br/tailwindcss-tiny-flags/">Open the playground</a> ·
+  <a href="https://codepen.io/teles/pen/mywbRxr">See it on CodePen</a> ·
   <a href="#install">Install</a> ·
   <a href="#how-close-are-they">How close are they?</a>
 </p>
